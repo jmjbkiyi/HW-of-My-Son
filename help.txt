@@ -1,0 +1,54 @@
+我已经提取了 PDF 中你无法读取的关键文本和表格信息，请结合你已看到的 UML 类图，开始制定《架构理解与开发大纲》。
+
+**1. 模块划分（第3页）**
+
+* **Pixel.h**: 像素模板类，支持多光谱像素点。
+* **DataObject.h/cpp**: 数据抽象基类，所有数据类型的基类。
+* **RasterData.h/cpp**: 栅格数据基类。
+* **SatelliteImage.h/cpp**: 多光谱卫星影像。
+* **VectorData.h/cpp**: 点/线/面矢量数据。
+* **PointCloudData.h/cpp**: LIDAR点云数据。
+* **DataManager.h**: 模板管理类。
+* **DataExporter.h**: 友元类，实现数据导出。
+* **Algorithms.h**: 命名空间，包含遥感指数计算算法。
+* **main.cpp**: 测试与演示程序。
+
+**2. 核心功能清单（必做）**
+
+* 实现 `Pixel` 模板类及运算符重载。
+* 实现 `DataObject` 抽象基类（含纯虚函数 `display`, `clone`, `exportData`, `getSize`）。
+* 实现 `SatelliteImage` 和 `PointCloudData` 派生类。
+* 实现影像算术运算（+、-、*、/）及遥感指数计算（NDVI、NDWI）。
+* 实现 `DataManager` 模板类，使用 STL 容器管理数据。
+* 实现 `DataExporter` 友元类。
+
+**3. 扩展功能（加分项）**
+
+* 使用智能指针（`shared_ptr`/`unique_ptr`）进行内存管理。
+* 完善异常处理机制。
+* 文件序列化（保存/加载）。
+* CMake 项目管理。
+
+**4. 强制目录结构要求（第7页）**
+
+```text
+学号_姓名_大作业/
+├── src/
+│   ├── Pixel.h
+│   ├── DataObject.h
+│   ├── DataObject.cpp
+│   ├── SatelliteImage.h
+│   ├── SatelliteImage.cpp
+│   ├── PointCloudData.h
+│   ├── PointCloudData.cpp
+│   ├── DataManager.h
+│   ├── DataExporter.h
+│   ├── Algorithms.h
+│   └── main.cpp
+├── report/
+│   ├── 设计文档.pdf
+│   ├── 类图.png
+│   └── 运行截图.png
+└── README.md
+
+请基于以上完整需求，开始详细设计。
